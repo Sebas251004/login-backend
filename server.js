@@ -10,7 +10,7 @@ app.use(cors());
 
 console.log("SERVER CORRECTO CARGADO");
 
-// 🔌 Conexión a MySQL
+// Conexión a MySQL
 const db = mysql.createConnection({
     host: "localhost",
     user: "root",
@@ -26,12 +26,12 @@ db.connect(err => {
     }
 });
 
-// 🌐 Ruta de prueba
+// Ruta de prueba
 app.get("/", (req, res) => {
     res.send("Servidor funcionando");
 });
 
-// 🧑‍💻 REGISTER
+//  REGISTER
 app.post("/register", async (req, res) => {
     const { nombre, correo, contraseña } = req.body;
 
@@ -59,7 +59,7 @@ app.post("/register", async (req, res) => {
     }
 });
 
-// 🔐 LOGIN
+//  LOGIN
 app.post("/login", (req, res) => {
     const { correo, contraseña } = req.body;
 
@@ -100,7 +100,7 @@ app.post("/login", (req, res) => {
     });
 });
 
-// 🚀 Iniciar servidor
+//  Iniciar servidor
 app.listen(3000, () => {
     console.log("Servidor corriendo en puerto 3000");
 });
